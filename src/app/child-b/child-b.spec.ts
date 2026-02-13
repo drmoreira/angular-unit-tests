@@ -6,7 +6,7 @@ import { of } from 'rxjs';
 import { ChildB } from './child-b';
 import { ChildBApi } from './services/child-b-api';
 import { RequestStateEnum } from '../shared/enums/request-state-enum';
-import { byTestId } from '../shared/utils/test-util';
+import { byTestId, provideMockTranslateService } from '../shared/utils/test-util';
 
 xdescribe('ChildB', () => {
   let component: ChildB;
@@ -32,6 +32,7 @@ xdescribe('ChildB', () => {
           provide: ChildBApi,
           useValue: mockChildBApi,
         },
+        provideMockTranslateService()
       ],
     });
 
@@ -71,5 +72,13 @@ xdescribe('ChildB', () => {
 
     const error = element.query(byTestId('error'));
     expect(error).toBeTruthy();
+  });
+
+  it('should show the correct error message if fetching the commits throws an error', () => {
+    mockChildBApi.getCommits.mockReturnValue(of({ data: [], state: RequestStateEnum.ERROR }));
+    createComponent();
+
+    const error = element.query(byTestId('error')).nativeElement as HTMLParagraphElement;
+    expect(error.textContent).toMatch('ERROR!');
   });
 });

@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 
+import { TranslatePipe } from '@ngx-translate/core';
+
 import { ChildBApi } from './services/child-b-api';
 import { RequestStateEnum } from '../shared/enums/request-state-enum';
 
@@ -21,11 +23,12 @@ import { RequestStateEnum } from '../shared/enums/request-state-enum';
         }
       }
       @default {
-        <p data-testid="error">ERROR!</p>
+        <p data-testid="error">{{ 'error' | translate }}</p>
       }
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [TranslatePipe]
 })
 export class ChildB {
   private readonly childBApi = inject(ChildBApi);
